@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Shipmas Trio — Three Small Agents, Trained Overnight</title>
+<style>
+  :root{
+    --bg:#0d1117; --panel:#161b22; --panel2:#1c2330; --ink:#e6edf3; --muted:#9aa7b4;
+    --line:#2b3442; --a:#3fb68b; --b:#e0a458; --c:#6ea8fe; --accent:#f0f6fc;
+    --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+    --sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);line-height:1.55}
+  a{color:var(--c)}
+  .wrap{max-width:1080px;margin:0 auto;padding:0 20px 72px}
+  header{padding:64px 0 36px;text-align:center}
+  .kicker{letter-spacing:.18em;text-transform:uppercase;color:var(--muted);font-size:12px}
+  h1{font-size:52px;margin:10px 0 8px;line-height:1.05}
+  h1 .trio{background:linear-gradient(90deg,var(--a),var(--b),var(--c));-webkit-background-clip:text;background-clip:text;color:transparent}
+  .tagline{font-size:19px;color:var(--muted);max-width:720px;margin:0 auto}
+  .badges{margin-top:22px;display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+  .badge{border:1px solid var(--line);background:var(--panel);border-radius:999px;padding:6px 14px;font-size:13px;color:var(--muted)}
+  .badge b{color:var(--ink)}
+  .honesty{margin:34px auto 0;max-width:820px;border:1px solid #4a3b1e;background:#211a0d;border-radius:12px;padding:14px 18px;font-size:14px;color:#e8cf9a;text-align:left}
+  .honesty b{color:#f5d98b}
+  h2{font-size:28px;margin:56px 0 6px}
+  .sub{color:var(--muted);margin:0 0 20px}
+  .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px}
+  .card{background:var(--panel);border:1px solid var(--line);border-top:4px solid var(--line);border-radius:14px;padding:20px}
+  .card.a{border-top-color:var(--a)} .card.b{border-top-color:var(--b)} .card.c{border-top-color:var(--c)}
+  .card h3{margin:0 0 2px;font-size:20px}
+  .card .role{color:var(--muted);font-size:14px;margin-bottom:14px}
+  .card table{width:100%;border-collapse:collapse;font-size:13.5px}
+  .card td{padding:5px 0;border-top:1px solid var(--line);vertical-align:top}
+  .card td:first-child{color:var(--muted);width:42%}
+  .card td:last-child{font-family:var(--mono);text-align:right}
+  .demo{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:22px;margin-top:16px}
+  .demo h3{margin:0 0 4px;font-size:20px}
+  .demo .note{color:var(--muted);font-size:13.5px;margin:0 0 16px}
+  button{background:var(--panel2);color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:8px 16px;font-size:14px;cursor:pointer;font-family:var(--sans)}
+  button:hover{border-color:var(--muted)}
+  button.primary{background:var(--accent);color:#0d1117;border-color:var(--accent);font-weight:600}
+  select{background:var(--panel2);color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:8px 10px;font-size:14px;max-width:100%}
+  pre{background:#0a0e14;border:1px solid var(--line);border-radius:10px;padding:14px 16px;overflow-x:auto;font-family:var(--mono);font-size:13px;line-height:1.5;margin:12px 0}
+  pre .cm{color:#7d8590} pre .kw{color:#ff7b72} pre .st{color:#a5d6ff} pre .fn{color:#d2a8ff}
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+  @media(max-width:760px){.grid2{grid-template-columns:1fr} h1{font-size:38px}}
+  table.data{width:100%;border-collapse:collapse;font-size:13px;font-family:var(--mono)}
+  table.data th,table.data td{border:1px solid var(--line);padding:5px 8px;text-align:left}
+  table.data th{background:var(--panel2);color:var(--muted);font-weight:600}
+  .bar-row{display:grid;grid-template-columns:86px 1fr 76px;gap:10px;align-items:center;margin:7px 0;font-size:13.5px}
+  .bar-track{background:var(--panel2);border-radius:6px;height:20px;overflow:hidden}
+  .bar-fill{height:100%;background:var(--a);width:0;transition:width .8s ease}
+  .bar-val{font-family:var(--mono);text-align:right}
+  .conclusion{border-left:3px solid var(--a);padding:8px 14px;background:var(--panel2);border-radius:0 10px 10px 0;margin-top:14px;font-size:14.5px}
+  .wave{display:flex;gap:3px;align-items:center;height:56px;margin:14px 0}
+  .wave span{flex:1;background:var(--b);border-radius:2px;min-height:4px;opacity:.35}
+  .wave.playing span{opacity:1;animation:pulse .7s ease-in-out infinite alternate}
+  @keyframes pulse{from{transform:scaleY(.45)}to{transform:scaleY(1)}}
+  .transcript{font-size:19px;min-height:58px;background:#0a0e14;border:1px solid var(--line);border-radius:10px;padding:14px 16px}
+  .ref{color:var(--muted);font-size:13.5px;margin-top:10px}
+  .ref b{color:var(--ink)}
+  .problem-card{background:#f7f4ec;color:#1c1c1c;border-radius:10px;padding:24px 26px;font-family:Georgia,"Times New Roman",serif;box-shadow:0 6px 24px rgba(0,0,0,.35)}
+  .problem-card .pnum{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#8a8272}
+  .problem-card p{font-size:17px;margin:10px 0}
+  .options{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:10px;margin-top:14px}
+  .options button{background:#fff;color:#1c1c1c;border:1px solid #d8d2c2;font-family:Georgia,serif;font-size:16px;padding:10px}
+  .options button.correct{background:#dcefe2;border-color:var(--a);font-weight:700}
+  .options button.wrong{background:#f6dedb;border-color:#c96a5e}
+  .steps{margin-top:16px;display:none}
+  .steps li{margin:8px 0;font-size:15px}
+  .steps .final{font-weight:700;color:var(--c)}
+  .arch{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;margin-top:16px}
+  .arch div{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px;font-size:14px;color:var(--muted)}
+  .arch b{color:var(--ink);display:block;margin-bottom:4px}
+  footer{margin-top:64px;border-top:1px solid var(--line);padding-top:22px;color:var(--muted);font-size:13.5px;text-align:center}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <div class="kicker">Merry Shipmas Hackathon · Solo Build</div>
+  <h1>Shipmas <span class="trio">Trio</span></h1>
+  <p class="tagline">Three small, specialized agents — one reads your data, one listens,
+  one solves the problem in your photo. Each fine-tuned overnight on free GPUs,
+  each small enough to run anywhere.</p>
+  <div class="badges">
+    <span class="badge"><b>3</b> models fine-tuned</span>
+    <span class="badge"><b>53,000</b> training examples</span>
+    <span class="badge"><b>2,222</b> optimizer steps</span>
+    <span class="badge"><b>~7.7 h</b> of GPU training</span>
+    <span class="badge"><b>$0</b> compute spend</span>
+  </div>
+  <div class="honesty">
+    <b>Honest demo note.</b> The training metrics on this page are real, taken from the
+    training runs' <span style="font-family:var(--mono)">metrics.json</span> outputs.
+    The interactive demos below do <b>not</b> run the models in your browser — they replay
+    pre-recorded sample inputs/outputs (the voice transcripts are the model's actual
+    smoke-test outputs) so you can see the intended experience. Real inference runs in
+    <span style="font-family:var(--mono)">app.py</span> (Gradio) once the trained adapters
+    are downloaded — see the README.
+  </div>
+</header>
+
+<h2>The trio</h2>
+<p class="sub">One job each, done by a model fine-tuned only for that job.</p>
+<div class="cards">
+  <div class="card a">
+    <h3>📊 Data Agent</h3>
+    <div class="role">Ask a question about a table; it writes the pandas / SQL to answer it.</div>
+    <table>
+      <tr><td>Base model</td><td>Qwen3-4B-Instruct-2507</td></tr>
+      <tr><td>Method</td><td>LoRA (r=32)</td></tr>
+      <tr><td>Training data</td><td>23,000 (15k SQL + 8k pandas)</td></tr>
+      <tr><td>Steps</td><td>1,389</td></tr>
+      <tr><td>Final loss</td><td>0.0144</td></tr>
+      <tr><td>Train time</td><td>9,163 s (~2.5 h)</td></tr>
+    </table>
+  </div>
+  <div class="card b">
+    <h3>🎙️ Voice Agent</h3>
+    <div class="role">Speech in, clean transcript out — the ears of a pocket assistant.</div>
+    <table>
+      <tr><td>Base model</td><td>Whisper-small</td></tr>
+      <tr><td>Method</td><td>Full fine-tune</td></tr>
+      <tr><td>Training data</td><td>LibriSpeech clean, 20,000 clips</td></tr>
+      <tr><td>Steps</td><td>486</td></tr>
+      <tr><td>Train loss</td><td>0.5411</td></tr>
+      <tr><td>Smoke-test WER</td><td>0.0475</td></tr>
+      <tr><td>Train time</td><td>9,596 s (~2.7 h)</td></tr>
+    </table>
+  </div>
+  <div class="card c">
+    <h3>📷 Math Solver</h3>
+    <div class="role">Photograph a probability problem; get a step-by-step solution.</div>
+    <table>
+      <tr><td>Base model</td><td>Qwen2.5-VL-3B-Instruct</td></tr>
+      <tr><td>Method</td><td>LoRA (r=16), vision tower frozen</td></tr>
+      <tr><td>Training data</td><td>10,000 rendered problem images</td></tr>
+      <tr><td>Steps</td><td>347</td></tr>
+      <tr><td>Last loss</td><td>0.0030</td></tr>
+      <tr><td>Train time</td><td>9,108 s (~2.5 h)</td></tr>
+    </table>
+  </div>
+</div>
+
+<h2>Try the experience</h2>
+<p class="sub">Sample replays of each agent's workflow. Real model outputs where noted.</p>
+
+<!-- ===== A: Data Agent demo ===== -->
+<div class="demo" id="demo-a">
+  <h3>📊 Data Agent — “Which region brings in the most revenue?”</h3>
+  <p class="note">Sample replay: a 10-row sales table, the kind of pandas code the agent is
+  trained to write, and the result computed live from the table in your browser.</p>
+  <div class="grid2">
+    <div>
+      <table class="data" id="csv-table"></table>
+    </div>
+    <div>
+<pre><span class="cm"># agent-generated analysis code (sample)</span>
+<span class="kw">import</span> pandas <span class="kw">as</span> pd
+
+df = pd.<span class="fn">read_csv</span>(<span class="st">"sales.csv"</span>)
+revenue = (
+    df.<span class="fn">groupby</span>(<span class="st">"region"</span>)[<span class="st">"revenue"</span>]
+      .<span class="fn">sum</span>()
+      .<span class="fn">sort_values</span>(ascending=<span class="kw">False</span>)
+)
+<span class="fn">print</span>(revenue)</pre>
+      <button class="primary" id="run-a">▶ Run analysis</button>
+    </div>
+  </div>
+  <div id="a-result" style="display:none;margin-top:18px">
+    <div id="a-bars"></div>
+    <div class="conclusion" id="a-conclusion"></div>
+  </div>
+</div>
+
+<!-- ===== B: Voice Agent demo ===== -->
+<div class="demo" id="demo-b">
+  <h3>🎙️ Voice Agent — speech to transcript</h3>
+  <p class="note">These transcripts are the fine-tuned model's <b>actual smoke-test outputs</b>
+  on held-out LibriSpeech clips (20 clips, WER 0.0475). Playback here is simulated —
+  no audio file is embedded.</p>
+  <select id="b-select"></select>
+  <div class="wave" id="b-wave"></div>
+  <div class="transcript" id="b-transcript">Press play to replay a transcript…</div>
+  <div class="ref" id="b-ref"></div>
+  <p style="margin-top:14px"><button class="primary" id="play-b">▶ Play sample</button></p>
+</div>
+
+<!-- ===== C: Math Solver demo ===== -->
+<div class="demo" id="demo-c">
+  <h3>📷 Math Solver — photo in, solution out</h3>
+  <p class="note">Sample replay in the style of the 10,000 rendered training problems
+  (12 probability templates, exact answers computed in Python). Pick an option, then reveal
+  the step-by-step solution the agent is trained to produce.</p>
+  <div class="problem-card">
+    <div class="pnum">Probability · Bayes' Theorem</div>
+    <p>A disease affects 1% of a population. A test detects the disease in 99% of
+    people who have it, and gives a false positive in 5% of people who do not.
+    Given that a randomly chosen person tests positive, what is the probability
+    they actually have the disease?</p>
+    <div class="options" id="c-options">
+      <button data-v="A">(A) 0.01</button>
+      <button data-v="B">(B) 0.09</button>
+      <button data-v="C">(C) 0.17</button>
+      <button data-v="D">(D) 0.50</button>
+      <button data-v="E">(E) 0.99</button>
+    </div>
+  </div>
+  <p style="margin-top:16px"><button class="primary" id="reveal-c">Reveal step-by-step solution</button></p>
+  <ol class="steps" id="c-steps">
+    <li>Let D = has the disease, + = tests positive. Prior: P(D) = 0.01, so P(not D) = 0.99.</li>
+    <li>Likelihoods: P(+ | D) = 0.99 and P(+ | not D) = 0.05.</li>
+    <li>Total probability of a positive test:
+        P(+) = 0.99 × 0.01 + 0.05 × 0.99 = 0.0099 + 0.0495 = 0.0594.</li>
+    <li>Bayes' theorem: P(D | +) = 0.0099 / 0.0594 ≈ 0.167.</li>
+    <li class="final">Final answer: (C) 0.17 — even with a 99%-sensitive test, most
+        positives are false alarms when the disease is rare.</li>
+  </ol>
+</div>
+
+<h2>How it was built</h2>
+<p class="sub">One night, free-tier GPUs, and a lot of automatic retries.</p>
+<div class="arch">
+  <div><b>Train where it's free</b>All three models trained on Kaggle T4 GPUs.
+  A queue script pushed each job the moment a GPU slot freed up, and a watchdog
+  checked every two hours, fixed crashes, and re-queued — unattended overnight.</div>
+  <div><b>Synthetic data where needed</b>The math solver's 10,000 problem images were
+  rendered programmatically from 12 probability templates with exact computed answers;
+  the data agent mixed 15,000 public SQL examples with 8,000 synthetic pandas tasks.</div>
+  <div><b>Small on purpose</b>3–4B-parameter bases with LoRA adapters (Whisper-small
+  fully fine-tuned). The whole trio is meant to run on one modest GPU — or,
+  eventually, a pocket device.</div>
+  <div><b>Honest metrics</b>Every number here comes from the runs' metrics.json.
+  Failed attempts (0-step runs, library incompatibilities) were caught by the
+  watchdog, fixed, and re-run until each model genuinely trained.</div>
+</div>
+
+<footer>
+  Shipmas Trio · built solo for Merry Shipmas · training scripts, metrics and a Gradio
+  backend (<span style="font-family:var(--mono)">app.py</span>) are in the repo.
+  Demo samples are replays, not live in-browser inference.
+</footer>
+</div>
+
+<script>
+// ---------- A: data agent sample (computed live from the embedded table) ----------
+const SALES = [
+  ["date","region","product","units","revenue"],
+  ["2026-11-02","North","Widget",120,14400],
+  ["2026-11-03","South","Widget",95,11400],
+  ["2026-11-05","East","Gadget",60,15000],
+  ["2026-11-07","North","Gadget",45,11250],
+  ["2026-11-09","West","Widget",150,18000],
+  ["2026-11-11","South","Gadget",38,9500],
+  ["2026-11-13","East","Widget",110,13200],
+  ["2026-11-15","West","Gadget",52,13000],
+  ["2026-11-17","North","Widget",88,10560],
+  ["2026-11-19","South","Widget",102,12240],
+];
+(function renderTable(){
+  const t = document.getElementById("csv-table");
+  t.innerHTML = SALES.map((row,i)=>
+    "<tr>"+row.map(c=> i===0? "<th>"+c+"</th>" : "<td>"+c+"</td>").join("")+"</tr>"
+  ).join("");
+})();
+document.getElementById("run-a").addEventListener("click", () => {
+  const totals = {};
+  SALES.slice(1).forEach(r => { totals[r[1]] = (totals[r[1]]||0) + r[4]; });
+  const ranked = Object.entries(totals).sort((x,y)=>y[1]-x[1]);
+  const max = ranked[0][1], sum = ranked.reduce((s,r)=>s+r[1],0);
+  document.getElementById("a-bars").innerHTML = ranked.map(([region,val]) =>
+    `<div class="bar-row"><span>${region}</span>
+       <div class="bar-track"><div class="bar-fill" data-w="${(val/max*100).toFixed(1)}"></div></div>
+       <span class="bar-val">$${val.toLocaleString()}</span></div>`).join("");
+  const [topRegion, topVal] = ranked[0];
+  document.getElementById("a-conclusion").textContent =
+    `Conclusion: ${topRegion} brings in the most revenue — $${topVal.toLocaleString()} ` +
+    `of $${sum.toLocaleString()} total (${(topVal/sum*100).toFixed(1)}%), ` +
+    `ahead of ${ranked[1][0]} at $${ranked[1][1].toLocaleString()}.`;
+  document.getElementById("a-result").style.display = "block";
+  requestAnimationFrame(()=>document.querySelectorAll(".bar-fill").forEach(el=>el.style.width=el.dataset.w+"%"));
+});
+
+// ---------- B: voice agent — real smoke-test outputs from metrics.json ----------
+const SMOKE = [
+  {ref:"I'VE DECIDED TO ENLIST IN THE ARMY",
+   pred:"i've decided to enlist in the army"},
+  {ref:"THE KEEN WIND THRUST ITSELF EVEN INSIDE THE HIGH COLLAR OF HER JACKET",
+   pred:"the keen wind thrust itself even inside the high collar of her jacket"},
+  {ref:"VINTAGE YEARS HAVE MUCH TO DO WITH THE QUALITY OF WINES",
+   pred:"vintage years have much to do with the quality of wines"},
+  {ref:"I TOLLED THE BELL AGAIN",
+   pred:"i told the bell again"},
+  {ref:"SHE MADE MISSUS SHIMERDA UNDERSTAND THE FRIENDLY INTENTION OF OUR VISIT",
+   pred:"she made missus shemerta understand the friendly intention of our visit"},
+];
+const bSelect = document.getElementById("b-select");
+SMOKE.forEach((s,i)=>{
+  const o=document.createElement("option");
+  o.value=i; o.textContent=`Smoke sample ${i+1}: “${s.pred.slice(0,42)}…”`;
+  bSelect.appendChild(o);
+});
+const wave = document.getElementById("b-wave");
+for(let i=0;i<48;i++){
+  const s=document.createElement("span");
+  s.style.height=(18+Math.round(Math.abs(Math.sin(i*1.7))*70))+"%";
+  s.style.animationDelay=(i*0.03)+"s";
+  wave.appendChild(s);
+}
+let bTimer=null;
+document.getElementById("play-b").addEventListener("click", () => {
+  const s = SMOKE[Number(bSelect.value)];
+  const box = document.getElementById("b-transcript");
+  document.getElementById("b-ref").innerHTML =
+    `<b>Reference:</b> ${s.ref}<br><b>Model output</b> (real smoke-test result):`;
+  wave.classList.add("playing");
+  clearInterval(bTimer);
+  const words = s.pred.split(" "); let i = 0; box.textContent = "";
+  bTimer = setInterval(()=>{
+    box.textContent = words.slice(0,++i).join(" ");
+    if(i>=words.length){ clearInterval(bTimer); wave.classList.remove("playing"); }
+  }, 160);
+});
+
+// ---------- C: math solver sample ----------
+document.getElementById("c-options").addEventListener("click", e => {
+  if(e.target.tagName!=="BUTTON") return;
+  document.querySelectorAll("#c-options button").forEach(b=>b.classList.remove("correct","wrong"));
+  e.target.classList.add(e.target.dataset.v==="C" ? "correct" : "wrong");
+});
+document.getElementById("reveal-c").addEventListener("click", () => {
+  document.getElementById("c-steps").style.display = "block";
+  document.querySelectorAll("#c-options button").forEach(b=>{
+    if(b.dataset.v==="C") b.classList.add("correct");
+  });
+});
+</script>
+</body>
+</html>
