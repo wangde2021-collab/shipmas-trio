@@ -106,7 +106,8 @@ Totals: 53,000 examples, 2,222 optimizer steps, ~7.7 GPU-hours, $0 spend.
 - Training kernels: `dewang2025/shipmas-a-data-agent`,
   `dewang2025/shipmas-b-voice-agent`, `dewang2025/shipmas-c-math-vlm` on Kaggle
 - Video: _TBD_
-- Repo: _TBD_
+- Repo: https://github.com/wangde2021-collab/shipmas-trio
+- Live demo: https://wangde2021-collab.github.io/shipmas-trio/
 
 ## Built by
 
